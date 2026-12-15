@@ -150,7 +150,7 @@ public class User {
             pst.close();
             
             // Get next available complaint ID
-            int nextComplaintId = getNextComplaintId();
+            int nextComplaintId = generateUniqueComplaintId();
             
             // Use direct SQL for user insertion
             String sql = "INSERT INTO user (username, password, email, address, area, complain_id) " +
@@ -204,7 +204,7 @@ public class User {
 
         try {
             // 1) Check username exists
-            query = "SELECT password, email, area FROM user WHERE username = ?";
+            query = "SELECT password, email, area, address FROM user WHERE username = ?";
             pst = con.prepareStatement(query);
             pst.setString(1, inputUsername);
             rs = pst.executeQuery();
@@ -219,6 +219,7 @@ public class User {
             String dbPassword = rs.getString("password");
             String dbEmail = rs.getString("email");
             String dbArea = rs.getString("area");
+            String dbAddress = rs.getString("address");
             rs.close();
             pst.close();
 
@@ -228,14 +229,14 @@ public class User {
             return;
         }
 
-
             // Successful login
-                this.username = inputUsername;
+            this.username = inputUsername;
             this.password = dbPassword;
             this.email = dbEmail;
             this.area = dbArea;
-                loggedIn = true;
-                System.out.println("Login successful! Welcome " + username);
+            this.address = dbAddress;
+            loggedIn = true;
+            System.out.println("Login successful! Welcome " + username);
         } catch (SQLException e) {
             System.out.println("Database error: " + e.getMessage());
         }
@@ -310,94 +311,22 @@ public class User {
         System.out.println("• Cannot be null or empty");
     }
 
-    // Generate unique complaint ID (DS + DBMS)
+    // Generate next sequential complaint ID across both user and complaints tables
     private int generateUniqueComplaintId() throws SQLException {
-        int complaintId;
-        boolean exists;
+        String sql =
+                "SELECT GREATEST(" +
+                        "  COALESCE((SELECT MAX(complain_id) FROM user), 1050), " +
+                        "  COALESCE((SELECT MAX(complain_id) FROM complaints), 1050)" +
+                        ") + 1 AS next_id";
 
-        do {
-            complaintId = 1000 + (int)(Math.random() * 9000);
-
-            // Check if ID exists using subquery (DBMS)
-            query = "SELECT EXISTS(SELECT 1 FROM complaints WHERE complain_id = ?) as id_exists";
-            pst = con.prepareStatement(query);
-            pst.setInt(1, complaintId);
-            rs = pst.executeQuery();
-            rs.next();
-            exists = rs.getBoolean("id_exists");
-
-        } while (exists);
-
-        return complaintId;
-    }
-    
-    // Get next available complaint ID safely using database sequence
-    private int getNextComplaintId() {
-        Connection tempCon = null;
-        PreparedStatement pst = null;
-        ResultSet rs = null;
-        
-        try {
-            // Get a new connection to avoid transaction issues
-            try {
-                tempCon = DBConnection.getConnection();
-            } catch (Exception e) {
-                throw new RuntimeException("Failed to get database connection", e);
-            }
-            
-            // Use database's auto-increment or sequence feature
-            String sql = "INSERT INTO complaint_id_sequence (dummy) VALUES (1)";
-            pst = tempCon.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            pst.executeUpdate();
-            
-            rs = pst.getGeneratedKeys();
-            if (rs.next()) {
-                return rs.getInt(1);
-            }
-            
-            // Fallback if generated keys not supported
-            rs = tempCon.createStatement().executeQuery("SELECT LAST_INSERT_ID()");
-            if (rs.next()) {
-                return rs.getInt(1);
-            }
-            
-            throw new SQLException("Could not generate complaint ID");
-        } catch (SQLException e) {
-            // If sequence table doesn't exist, create it
-            if (e.getMessage().contains("Table 'smart_city.complaint_id_sequence' doesn't exist")) {
-                try {
-                    tempCon.createStatement().execute(
-                        "CREATE TABLE complaint_id_sequence (" +
-                        "id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, " +
-                        "dummy INT DEFAULT 1, " +
-                        "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP" +
-                        ")"
-                    );
-                    // Try again after creating the table
-                    return getNextComplaintId();
-                } catch (SQLException ex) {
-                    System.err.println("Error creating sequence table: " + ex.getMessage());
-                }
-            }
-            
-            // Fallback to timestamp-based ID if all else fails
-            System.err.println("Warning: Could not generate sequential ID. Using timestamp-based fallback: " + e.getMessage());
-            return (int) (System.currentTimeMillis() % 1000000);
-        } finally {
-            // Close resources
-            try {
-                if (rs != null) rs.close();
-                if (pst != null) pst.close();
-                if (tempCon != null && tempCon != this.con) {
-                    tempCon.close();
-                }
-            } catch (SQLException e) {
-                System.err.println("Error closing resources: " + e.getMessage());
+        try (PreparedStatement idPst = con.prepareStatement(sql);
+             ResultSet idRs = idPst.executeQuery()) {
+            if (idRs.next()) {
+                return idRs.getInt("next_id");
             }
         }
+        throw new SQLException("Could not generate next complaint ID.");
     }
-
-
 
     public void updateArea(String newArea) throws Exception {
         newArea = validateAndNormalizeArea(newArea);
@@ -430,7 +359,7 @@ public class User {
             case 1: category = "drainage"; break;
             case 2: category = "water"; break;
             case 3: category = "electricity"; break;
-            case 4: category = "road maintanence"; break;
+            case 4: category = "road maintenance"; break;
             case 5: category = "other"; break;
         }
 
@@ -907,6 +836,9 @@ public class User {
         loggedIn = false;
         username = null;
         password = null;
+        email = null;
+        address = null;
+        area = null;
         System.out.println("User logged out.");
     }
 
@@ -1009,7 +941,7 @@ public class User {
             case "electricity": return 12;
             case "water": return 24;
             case "drainage": return 24;
-            case "road maintanence": return 72;
+            case "road maintenance": return 72;
             default: return 48;
         }
     }

@@ -1,24 +1,33 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Aug 16, 2025 at 03:09 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
-    
+-- Smart City Management System - SQL Schema & Dummy Seed Data
+-- Based on SmartCityManagementSystem/smart_city_sql.sql
+-- Contains:
+--   * 4 Tables: officer (20 rows), user (50 rows), complaints (10 rows), evidence (5 rows)
+--   * Indexes, AUTO_INCREMENT, and Foreign Key Constraints
+--   * 13 Stored Procedures
+--   * 2 Triggers
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET @OLD_COcomplaintscomplaintsLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `smart_city`
+-- Database: `smart_city_management`
 --
+CREATE DATABASE IF NOT EXISTS `smart_city_management` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `smart_city_management`;
+
+-- Clean up existing objects in dependency order for idempotent import
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS `evidence`;
+DROP TABLE IF EXISTS `complaints`;
+DROP TABLE IF EXISTS `user`;
+DROP TABLE IF EXISTS `officer`;
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- --------------------------------------------------------
 
@@ -33,34 +42,30 @@ CREATE TABLE `officer` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `officer`
+-- Dumping data for table `officer` (20 rows)
 --
 
 INSERT INTO `officer` (`username`, `password`, `category`) VALUES
-('ajoshi_wat', 'pass', 'water'),
-('amehta_roa', 'pass', 'road maintanence'),
-('ayadav_dra', 'pass', 'drainage'),
-('ayadav_ele', 'pass', 'electricity'),
-('bsingh_roa', 'pass', 'road maintanence'),
-('cdesai_roa', 'pass', 'road maintanence'),
-('dev', 'dev123', 'drainage'),
-('dghosh_wat', 'pass', 'water'),
-('drao_oth', 'pass', 'other'),
-('dyadav_oth', 'pass', 'other'),
-('ggupta_wat', 'pass', 'water'),
-('nkulkarni_ele', 'pass', 'electricity'),
-('nmehta_wat', 'pass', 'water'),
-('pmehta_oth', 'pass', 'other'),
-('prao_dra', 'pass', 'drainage'),
-('psharma_oth', 'pass', 'other'),
-('rdesai_roa', 'pass', 'road maintanence'),
-('riyer_oth', 'pass', 'other'),
-('rkulkarni_dra', 'pass', 'drainage'),
-('rverma_dra', 'pass', 'drainage'),
-('sghosh_dra', 'pass', 'drainage'),
-('spatel_wat', 'pass', 'water'),
-('syadav_ele', 'pass', 'electricity'),
-('vthakur_ele', 'pass', 'electricity');
+('rajesh_desai', 'Rajesh@123', 'electricity'),
+('sneha_kulkarni', 'Sneha@123', 'electricity'),
+('vikram_thakur', 'Vikram@123', 'electricity'),
+('ananya_yadav', 'Ananya@123', 'electricity'),
+('siddharth_patel', 'Siddharth@123', 'water'),
+('meera_joshi', 'Meera@123', 'water'),
+('devendra_ghosh', 'Devendra@123', 'water'),
+('kavita_gupta', 'Kavita@123', 'water'),
+('prakash_rao', 'Prakash@123', 'drainage'),
+('rohan_verma', 'Rohan@123', 'drainage'),
+('sunita_bhatt', 'Sunita@123', 'drainage'),
+('mahesh_solanki', 'Mahesh@123', 'drainage'),
+('amit_mehta', 'Amit@123', 'road maintanence'),
+('bhavesh_singh', 'Bhavesh@123', 'road maintanence'),
+('chetan_parmar', 'Chetan@123', 'road maintanence'),
+('nisha_chauhan', 'Nisha@123', 'road maintanence'),
+('deepak_sharma', 'Deepak@123', 'other'),
+('rekha_iyer', 'Rekha@123', 'other'),
+('harsh_trivedi', 'Harsh@123', 'other'),
+('pooja_nair', 'Pooja@123', 'other');
 
 -- --------------------------------------------------------
 
@@ -82,71 +87,60 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `user`
+-- Dumping data for table `user` (50 rows)
 --
 
-INSERT INTO `user` 
-(`username`, `password`, `email`, `address`, `area`, `category`, `complain`, `complain_id`, `status`, `assigned_officer`) VALUES
-('user1', 'pass1001', 'user1@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'electricity', 'Complaint 1001 about electricity in Ellisbridge', 1001, 'Pending', 'ayadav_ele'),
-('user2', 'pass1002', 'user2@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'road maintanence', 'Complaint 1002 about road maintanence in Maninagar', 1002, 'Pending', 'rdesai_roa'),
-('user3', 'pass1003', 'user3@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'drainage', 'Complaint 1003 about drainage in Ellisbridge', 1003, 'Pending', 'ayadav_dra'),
-('user4', 'pass1004', 'user4@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'other', 'Complaint 1004 about other in Paldi', 1004, 'Pending', 'drao_oth'),
-('user5', 'pass1005', 'user5@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'electricity', 'Complaint 1005 about electricity in Paldi', 1005, 'Pending', 'vthakur_ele'),
-('user6', 'pass1006', 'user6@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'other', 'Complaint 1006 about other in Paldi', 1006, 'Pending', 'drao_oth'),
-('user7', 'pass1007', 'user7@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'road maintanence', 'Complaint 1007 about road maintanence in Ellisbridge', 1007, 'Pending', 'amehta_roa'),
-('user8', 'pass1008', 'user8@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'drainage', 'Complaint 1008 about drainage in Paldi', 1008, 'Pending', 'rkulkarni_dra'),
-('user9', 'pass1009', 'user9@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'road maintanence', 'Complaint 1009 about road maintanence in Maninagar', 1009, 'Pending', 'rdesai_roa'),
-('user10', 'pass1010', 'user10@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'drainage', 'Complaint 1010 about drainage in Ellisbridge', 1010, 'Pending', 'ayadav_dra'),
-('user11', 'pass1011', 'user11@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'other', 'Complaint 1011 about other in Paldi', 1011, 'Pending', 'drao_oth'),
-('user12', 'pass1012', 'user12@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'water', 'Complaint 1012 about water in Ellisbridge', 1012, 'Pending', 'ggupta_wat'),
-('user13', 'pass1013', 'user13@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'water', 'Complaint 1013 about water in Maninagar', 1013, 'Pending', 'dghosh_wat'),
-('user14', 'pass1014', 'user14@example.com', 'Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'water', 'Complaint 1014 about water in Navrangpura', 1014, 'Pending', 'spatel_wat'),
-('user15', 'pass1015', 'user15@example.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'electricity', 'Complaint 1015 about electricity in Bapunagar', 1015, 'Pending', 'nkulkarni_ele'),
-('user16', 'pass1016', 'user16@example.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'drainage', 'Complaint 1016 about drainage in Bapunagar', 1016, 'Pending', 'prao_dra'),
-('user17', 'pass1017', 'user17@example.com', 'Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'road maintanence', 'Complaint 1017 about road maintanence in Navrangpura', 1017, 'Pending', 'bsingh_roa'),
-('user18', 'pass1018', 'user18@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'other', 'Complaint 1018 about other in Maninagar', 1018, 'Pending', 'psharma_oth'),
-('user19', 'pass1019', 'user19@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'electricity', 'Complaint 1019 about electricity in Paldi', 1019, 'Pending', 'vthakur_ele'),
-('user20', 'pass1020', 'user20@example.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'drainage', 'Complaint 1020 about drainage in Bapunagar', 1020, 'Pending', 'prao_dra'),
-('user21', 'pass1021', 'user21@example.com', 'Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'road maintanence', 'Complaint 1021 about road maintanence in Navrangpura', 1021, 'Pending', 'bsingh_roa'),
-('user22', 'pass1022', 'user22@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'drainage', 'Complaint 1022 about drainage in Maninagar', 1022, 'Pending', 'rverma_dra'),
-('user23', 'pass1023', 'user23@example.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'electricity', 'Complaint 1023 about electricity in Bapunagar', 1023, 'Pending', 'nkulkarni_ele'),
-('user24', 'pass1024', 'user24@example.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'electricity', 'Complaint 1024 about electricity in Bapunagar', 1024, 'Pending', 'nkulkarni_ele'),
-('user25', 'pass1025', 'user25@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'drainage', 'Complaint 1025 about drainage in Paldi', 1025, 'Pending', 'rkulkarni_dra'),
-('user26', 'pass1026', 'user26@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'electricity', 'Complaint 1026 about electricity in Maninagar', 1026, 'Pending', 'vthakur_ele'),
-('user27', 'pass1027', 'user27@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'road maintanence', 'Complaint 1027 about road maintanence in Maninagar', 1027, 'Pending', 'rdesai_roa'),
-('user28', 'pass1028', 'user28@example.com', 'Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'other', 'Complaint 1028 about other in Navrangpura', 1028, 'Pending', 'riyer_oth'),
-('user29', 'pass1029', 'user29@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'drainage', 'Complaint 1029 about drainage in Maninagar', 1029, 'Pending', 'rverma_dra'),
-('user30', 'pass1030', 'user30@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'other', 'Complaint 1030 about other in Ellisbridge', 1030, 'Pending', 'pmehta_oth'),
-('user31', 'pass1031', 'user31@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'drainage', 'Complaint 1031 about drainage in Ellisbridge', 1031, 'Pending', 'ayadav_dra'),
-('user32', 'pass1032', 'user32@example.com', 'Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', 'other', 'Complaint 1032 about other in Maninagar', 1032, 'Pending', 'psharma_oth'),
-('user33', 'pass1033', 'user33@example.com', 'Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'drainage', 'Complaint 1033 about drainage in Navrangpura', 1033, 'Pending', 'sghosh_dra'),
-('user34', 'pass1034', 'user34@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'road maintanence', 'Complaint 1034 about road maintanence in Ellisbridge', 1034, 'Resolved', 'amehta_roa'),
-('user35', 'pass1035', 'user35@example.com', 'Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'water', 'Complaint 1035 about water in Navrangpura', 1035, 'Pending', 'spatel_wat'),
-('user36', 'pass1036', 'user36@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'electricity', 'Complaint 1036 about electricity in Paldi', 1036, 'Pending', 'vthakur_ele'),
-('user37', 'pass1037', 'user37@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'electricity', 'Complaint 1037 about electricity in Ellisbridge', 1037, 'Pending', 'ayadav_ele'),
-('user38', 'pass1038', 'user38@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'other', 'Complaint 1038 about other in Ellisbridge', 1038, 'Pending', 'pmehta_oth'),
-('user39', 'pass1039', 'user39@example.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'road maintanence', 'Complaint 1039 about road maintanence in Bapunagar', 1039, 'Pending', 'cdesai_roa'),
-('user40', 'pass1040', 'user40@example.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'drainage', 'Complaint 1040 about drainage in Bapunagar', 1040, 'Pending', 'prao_dra'),
-('user41', 'pass1041', 'user41@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'other', 'Complaint 1041 about other in Ellisbridge', 1041, 'Pending', 'pmehta_oth'),
-('user42', 'pass1042', 'user42@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'road maintanence', 'Complaint 1042 about road maintanence in Paldi', 1042, 'Pending', 'amehta_roa'),
-('user43', 'pass1043', 'user43@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'other', 'Complaint 1043 about other in Paldi', 1043, 'Pending', 'drao_oth'),
-('user44', 'pass1044', 'user44@example.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'electricity', 'Complaint 1044 about electricity in Paldi', 1044, 'Pending', 'vthakur_ele'),
-('user45', 'pass1045', 'user45@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'electricity', 'Complaint 1045 about electricity in Ellisbridge', 1045, 'Pending', 'ayadav_ele'),
-('user46', 'pass1046', 'user46@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'drainage', 'Complaint 1046 about drainage in Ellisbridge', 1046, 'Pending', 'ayadav_dra'),
-('user47', 'pass1047', 'user47@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'drainage', 'Complaint 1047 about drainage in Ellisbridge', 1047, 'Pending', 'ayadav_dra'),
-('user48', 'pass1048', 'user48@example.com', '6 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'road maintanence', 'Complaint 1048 about road maintanence in Ellisbridge', 1048, 'Resolved', 'amehta_roa'),
-('user49', 'pass1049', 'user49@example.com', 'Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'other', 'Complaint 1049 about other in Navrangpura', 1049, 'Pending', 'riyer_oth'),
-('user50', 'pass1050', 'user50@example.com', 'Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'water', 'Complaint 1050 about water in Navrangpura', 1050, 'Pending', 'spatel_wat'),
-('gaurav3', 'gau123', 'gaurav@gmail.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1051, NULL, NULL),
-('gg', 'gg', 'gg', 'Memnagar, Ahmedabad', 'Memnagar', NULL, NULL, 1053, NULL, NULL),
-('dev', 'dev123', 'dev@1234', 'Post Office, Bapunagar, Ahmedabad, 380024', 'bapunagar', 'road maintanence', 'road ma khaaha bau che , varsaad ma bau takleef pade che ', 2069, 'Pending', 'cdesai_roa'),
-('Daksh', 'pass1055', 'daksh@gmail.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'drainage', 'Bad smell', 2143, 'Pending', 'prao_dra'),
-('Gaurav', 'gau123', 'gaurav@gmail.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'electricity', 'not working', 4168, 'Pending', 'nkulkarni_ele'),
-('parth', 'parth123', 'asaasd', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'water', 'water', 4879, 'Resolved', 'ajoshi_wat'),
-('gaurav1', 'gau123', 'gaurav@gmail.com', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'drainage', 'Bad smell', 6536, 'Pending', 'prao_dra'),
-('Gaurav2', 'gau123', 'gaurav@gmail.com', 'Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'drainage', 'pipe broken', 7314, 'Pending', 'rkulkarni_dra'),
-('pp', 'pp', 'pp', 'Post Office, Bapunagar, Ahmedabad, 380024', 'Bapumagar', 'water', 'water', 7996, 'Pending', 'Unassigned'),
-('dd', 'dd123', 'dd@gmail.com', 'Paldi Post Office, Ahmedabad, 380007', 'Bapunagar', 'Drainage', 'Drainage chokes', 9756, 'In Progress', 'prao_dra');
+INSERT INTO `user` (`username`, `password`, `email`, `address`, `area`, `category`, `complain`, `complain_id`, `status`, `assigned_officer`) VALUES
+('aarav_patel', 'Aarav@2025', 'aarav.patel@gmail.com', '12 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'electricity', 'Frequent street light outage along Ashram Road near V S Hospital causing safety issues at night', 1001, 'Evidence Provided', 'rajesh_desai'),
+('priya_sharma', 'Priya@2025', 'priya.sharma@gmail.com', '18 Jawahar Chowk Society, Maninagar, Ahmedabad, 380008', 'Maninagar', 'road maintanence', 'Deep potholes near Jawahar Chowk intersection causing severe traffic slowdown and waterlogging', 1002, 'Evidence Provided', 'amit_mehta'),
+('rohit_mehta', 'Rohit@2025', 'rohit.mehta@outlook.com', '15 Mahalaxmi Cross Road, Near Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'drainage', 'Stormwater drain blocked near Mahalaxmi Cross Road leading to sewage overflow on footpath', 1003, 'Evidence Provided', 'prakash_rao'),
+('anita_desai', 'Anita@2025', 'anita.desai@yahoo.in', '14 Commerce Six Roads, Near Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', 'water', 'Low morning water pressure and muddy supply reported in Swastik Society pipeline', 1004, 'Evidence Provided', 'siddharth_patel'),
+('karan_joshi', 'Karan@2025', 'karan.joshi@gmail.com', '24 Shaktidhara Society, Near Bapunagar Post Office, Ahmedabad, 380024', 'Bapunagar', 'other', 'Overflowing municipal garbage bin near Shaktidhara Society entrance not cleared for four days', 1005, 'Evidence Provided', 'deepak_sharma'),
+('neha_shah', 'Neha@2025', 'neha.shah@gmail.com', '404 Shantiniketan Apartments, Ashram Road, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'drainage', 'Broken manhole cover outside Pritam Nagar Society posing a hazard to pedestrians', 1006, 'In Progress', 'rohan_verma'),
+('vivek_trivedi', 'Vivek@2025', 'vivek.trivedi@outlook.com', '305 Kankaria Lake View Flats, Maninagar, Ahmedabad, 380008', 'Maninagar', 'water', 'Main drinking water pipeline leaking continuously near Rambaug Tenaments gate', 1007, 'In Progress', 'meera_joshi'),
+('diya_pandya', 'Diya@2025', 'diya.pandya@gmail.com', '203 Narayan Nagar Society, Shantivan, Paldi, Ahmedabad, 380007', 'Paldi', 'electricity', 'Sparking overhead transformer wire in Narayan Nagar Society creating fire risk', 1008, 'Pending', 'vikram_thakur'),
+('arjun_nair', 'Arjun@2025', 'arjun.nair@yahoo.in', '602 Swastik Society, C G Road, Navrangpura, Ahmedabad, 380009', 'Navrangpura', 'road maintanence', 'Uneven road resurfacing after cable laying near Vijay Cross Road bus stop', 1009, 'Resolved', 'bhavesh_singh'),
+('shruti_parikh', 'Shruti@2025', 'shruti.parikh@gmail.com', '112 Diamond Market Lane, Bapunagar, Ahmedabad, 380024', 'Bapunagar', 'other', 'Damaged public park benches and broken perimeter fencing at Bapunagar municipal garden', 1010, 'Pending', 'rekha_iyer'),
+('nikhil_dave', 'Nikhil@2025', 'nikhil.dave@gmail.com', '7B Pritam Nagar Society, Near Town Hall, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', NULL, NULL, 1011, NULL, NULL),
+('ritika_bhatt', 'Ritika@2025', 'ritika.bhatt@outlook.com', '44 Rambaug Tenaments, Near Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', NULL, NULL, 1012, NULL, NULL),
+('manish_solanki', 'Manish@2025', 'manish.solanki@gmail.com', '8A Fatehpura Residency, Bhattha, Paldi, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1013, NULL, NULL),
+('kavya_modi', 'Kavya@2025', 'kavya.modi@gmail.com', '33 Vijay Cross Road Apartments, Navrangpura, Ahmedabad, 380009', 'Navrangpura', NULL, NULL, 1014, NULL, NULL),
+('sagar_parmar', 'Sagar@2025', 'sagar.parmar@yahoo.in', '56 Lal Bahadur Shastri Road, Bapunagar, Ahmedabad, 380024', 'Bapunagar', NULL, NULL, 1015, NULL, NULL),
+('ishita_raval', 'Ishita@2025', 'ishita.raval@gmail.com', '21 Madalpur Gam, Near MJ Library, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', NULL, NULL, 1016, NULL, NULL),
+('yash_prajapati', 'Yash@2025', 'yash.prajapati@gmail.com', '109 Pushpakunj Complex, Maninagar East, Ahmedabad, 380008', 'Maninagar', NULL, NULL, 1017, NULL, NULL),
+('tanvi_kothari', 'Tanvi@2025', 'tanvi.kothari@outlook.com', '510 Sukhipura Flats, Near Tagore Hall, Paldi, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1018, NULL, NULL),
+('dhruv_vyas', 'Dhruv@2025', 'dhruv.vyas@gmail.com', '78 Mithakhali Six Roads, Navrangpura, Ahmedabad, 380009', 'Navrangpura', NULL, NULL, 1019, NULL, NULL),
+('megha_gandhi', 'Megha@2025', 'megha.gandhi@gmail.com', '308 Shyam Shikhar Flats, Bapunagar Cross Road, Ahmedabad, 380024', 'Bapunagar', NULL, NULL, 1020, NULL, NULL),
+('pranav_choksi', 'Pranav@2025', 'pranav.choksi@yahoo.in', '902 Riverfront Residency, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', NULL, NULL, 1021, NULL, NULL),
+('sonal_thakkar', 'Sonal@2025', 'sonal.thakkar@gmail.com', '62 Dakshini Society, Maninagar, Ahmedabad, 380008', 'Maninagar', NULL, NULL, 1022, NULL, NULL),
+('kunal_jadeja', 'Kunal@2025', 'kunal.jadeja@outlook.com', '29 Jain Merchant Society, Paldi, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1023, NULL, NULL),
+('aditi_kulkarni', 'Aditi@2025', 'aditi.kulkarni@gmail.com', '211 Gulbai Tekra Residency, Navrangpura, Ahmedabad, 380009', 'Navrangpura', NULL, NULL, 1024, NULL, NULL),
+('hardik_rathod', 'Hardik@2025', 'hardik.rathod@gmail.com', '89 Tolnaka Residency, Bapunagar, Ahmedabad, 380024', 'Bapunagar', NULL, NULL, 1025, NULL, NULL),
+('pallavi_iyer', 'Pallavi@2025', 'pallavi.iyer@gmail.com', '12 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', NULL, NULL, 1026, NULL, NULL),
+('jay_panchal', 'Jay@2025', 'jay.panchal@yahoo.in', '18 Jawahar Chowk Society, Maninagar, Ahmedabad, 380008', 'Maninagar', NULL, NULL, 1027, NULL, NULL),
+('khushi_amin', 'Khushi@2025', 'khushi.amin@gmail.com', '15 Mahalaxmi Cross Road, Near Paldi Post Office, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1028, NULL, NULL),
+('varun_kapoor', 'Varun@2025', 'varun.kapoor@outlook.com', '14 Commerce Six Roads, Near Navrangpura Head Post Office, Ahmedabad, 380009', 'Navrangpura', NULL, NULL, 1029, NULL, NULL),
+('simran_kaur', 'Simran@2025', 'simran.kaur@gmail.com', '24 Shaktidhara Society, Near Bapunagar Post Office, Ahmedabad, 380024', 'Bapunagar', NULL, NULL, 1030, NULL, NULL),
+('chirag_soni', 'Chirag@2025', 'chirag.soni@gmail.com', '404 Shantiniketan Apartments, Ashram Road, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', NULL, NULL, 1031, NULL, NULL),
+('nidhi_vaghela', 'Nidhi@2025', 'nidhi.vaghela@outlook.com', '305 Kankaria Lake View Flats, Maninagar, Ahmedabad, 380008', 'Maninagar', NULL, NULL, 1032, NULL, NULL),
+('tarun_verma', 'Tarun@2025', 'tarun.verma@gmail.com', '203 Narayan Nagar Society, Shantivan, Paldi, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1033, NULL, NULL),
+('komal_mishra', 'Komal@2025', 'komal.mishra@yahoo.in', '602 Swastik Society, C G Road, Navrangpura, Ahmedabad, 380009', 'Navrangpura', NULL, NULL, 1034, NULL, NULL),
+('rakesh_patel', 'Rakesh@2025', 'rakesh.patel@gmail.com', '112 Diamond Market Lane, Bapunagar, Ahmedabad, 380024', 'Bapunagar', NULL, NULL, 1035, NULL, NULL),
+('bhavna_sheth', 'Bhavna@2025', 'bhavna.sheth@gmail.com', '7B Pritam Nagar Society, Near Town Hall, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', NULL, NULL, 1036, NULL, NULL),
+('mayank_tiwari', 'Mayank@2025', 'mayank.tiwari@outlook.com', '44 Rambaug Tenaments, Near Maninagar Post Office, Ahmedabad, 380008', 'Maninagar', NULL, NULL, 1037, NULL, NULL),
+('heena_chauhan', 'Heena@2025', 'heena.chauhan@gmail.com', '8A Fatehpura Residency, Bhattha, Paldi, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1038, NULL, NULL),
+('gaurav_singh', 'Gaurav@2025', 'gaurav.singh@gmail.com', '33 Vijay Cross Road Apartments, Navrangpura, Ahmedabad, 380009', 'Navrangpura', NULL, NULL, 1039, NULL, NULL),
+('swati_deshmukh', 'Swati@2025', 'swati.deshmukh@yahoo.in', '56 Lal Bahadur Shastri Road, Bapunagar, Ahmedabad, 380024', 'Bapunagar', NULL, NULL, 1040, NULL, NULL),
+('parth_bhatia', 'Parth@2025', 'parth.bhatia@gmail.com', '21 Madalpur Gam, Near MJ Library, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', NULL, NULL, 1041, NULL, NULL),
+('jalpa_makwana', 'Jalpa@2025', 'jalpa.makwana@gmail.com', '109 Pushpakunj Complex, Maninagar East, Ahmedabad, 380008', 'Maninagar', NULL, NULL, 1042, NULL, NULL),
+('sandeep_yadav', 'Sandeep@2025', 'sandeep.yadav@outlook.com', '510 Sukhipura Flats, Near Tagore Hall, Paldi, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1043, NULL, NULL),
+('payal_zaveri', 'Payal@2025', 'payal.zaveri@gmail.com', '78 Mithakhali Six Roads, Navrangpura, Ahmedabad, 380009', 'Navrangpura', NULL, NULL, 1044, NULL, NULL),
+('darshan_kadia', 'Darshan@2025', 'darshan.kadia@gmail.com', '308 Shyam Shikhar Flats, Bapunagar Cross Road, Ahmedabad, 380024', 'Bapunagar', NULL, NULL, 1045, NULL, NULL),
+('vidhi_acharya', 'Vidhi@2025', 'vidhi.acharya@gmail.com', '902 Riverfront Residency, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', NULL, NULL, 1046, NULL, NULL),
+('hemant_gohil', 'Hemant@2025', 'hemant.gohil@yahoo.in', '62 Dakshini Society, Maninagar, Ahmedabad, 380008', 'Maninagar', NULL, NULL, 1047, NULL, NULL),
+('kruti_patel', 'Kruti@2025', 'kruti.patel@gmail.com', '29 Jain Merchant Society, Paldi, Ahmedabad, 380007', 'Paldi', NULL, NULL, 1048, NULL, NULL),
+('mohit_agarwal', 'Mohit@2025', 'mohit.agarwal@outlook.com', '211 Gulbai Tekra Residency, Navrangpura, Ahmedabad, 380009', 'Navrangpura', NULL, NULL, 1049, NULL, NULL),
+('ruchi_bhardwaj', 'Ruchi@2025', 'ruchi.bhardwaj@gmail.com', '89 Tolnaka Residency, Bapunagar, Ahmedabad, 380024', 'Bapunagar', NULL, NULL, 1050, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -169,63 +163,20 @@ CREATE TABLE `complaints` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `complaints`
+-- Dumping data for table `complaints` (10 rows)
 --
 
-INSERT INTO `complaints` (`complain_id`, `user_username`, `officer_username`, `area`, `category`, `description`, `status`, `created_at`) VALUES
-(1001, 'user1', 'ayadav_ele', 'Ellisbridge', 'electricity', 'Complaint 1001 about electricity in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1002, 'user2', 'rdesai_roa', 'Maninagar', 'road maintanence', 'Complaint 1002 about road maintanence in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1003, 'user3', 'ayadav_dra', 'Ellisbridge', 'drainage', 'Complaint 1003 about drainage in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1004, 'user4', 'drao_oth', 'Paldi', 'other', 'Complaint 1004 about other in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1005, 'user5', 'vthakur_ele', 'Paldi', 'electricity', 'Complaint 1005 about electricity in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1006, 'user6', 'drao_oth', 'Paldi', 'other', 'Complaint 1006 about other in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1007, 'user7', 'amehta_roa', 'Ellisbridge', 'road maintanence', 'Complaint 1007 about road maintanence in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1008, 'user8', 'rkulkarni_dra', 'Paldi', 'drainage', 'Complaint 1008 about drainage in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1009, 'user9', 'rdesai_roa', 'Maninagar', 'road maintanence', 'Complaint 1009 about road maintanence in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1010, 'user10', 'ayadav_dra', 'Ellisbridge', 'drainage', 'Complaint 1010 about drainage in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1011, 'user11', 'drao_oth', 'Paldi', 'other', 'Complaint 1011 about other in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1012, 'user12', 'ggupta_wat', 'Ellisbridge', 'water', 'Complaint 1012 about water in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1013, 'user13', 'dghosh_wat', 'Maninagar', 'water', 'Complaint 1013 about water in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1014, 'user14', 'spatel_wat', 'Navrangpura', 'water', 'Complaint 1014 about water in Navrangpura', 'Pending', '2025-08-08 11:34:22'),
-(1015, 'user15', 'nkulkarni_ele', 'Bapunagar', 'electricity', 'Complaint 1015 about electricity in Bapunagar', 'Pending', '2025-08-08 11:34:22'),
-(1016, 'user16', 'prao_dra', 'Bapunagar', 'drainage', 'Complaint 1016 about drainage in Bapunagar', 'Pending', '2025-08-08 11:34:22'),
-(1017, 'user17', 'bsingh_roa', 'Navrangpura', 'road maintanence', 'Complaint 1017 about road maintanence in Navrangpura', 'Pending', '2025-08-08 11:34:22'),
-(1018, 'user18', 'psharma_oth', 'Maninagar', 'other', 'Complaint 1018 about other in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1019, 'user19', 'vthakur_ele', 'Paldi', 'electricity', 'Complaint 1019 about electricity in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1020, 'user20', 'prao_dra', 'Bapunagar', 'drainage', 'Complaint 1020 about drainage in Bapunagar', 'Pending', '2025-08-08 11:34:22'),
-(1021, 'user21', 'bsingh_roa', 'Navrangpura', 'road maintanence', 'Complaint 1021 about road maintanence in Navrangpura', 'Pending', '2025-08-08 11:34:22'),
-(1022, 'user22', 'rverma_dra', 'Maninagar', 'drainage', 'Complaint 1022 about drainage in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1023, 'user23', 'nkulkarni_ele', 'Bapunagar', 'electricity', 'Complaint 1023 about electricity in Bapunagar', 'Pending', '2025-08-08 11:34:22'),
-(1024, 'user24', 'nkulkarni_ele', 'Bapunagar', 'electricity', 'Complaint 1024 about electricity in Bapunagar', 'Pending', '2025-08-08 11:34:22'),
-(1025, 'user25', 'rkulkarni_dra', 'Paldi', 'drainage', 'Complaint 1025 about drainage in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1026, 'user26', 'vthakur_ele', 'Maninagar', 'electricity', 'Complaint 1026 about electricity in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1027, 'user27', 'rdesai_roa', 'Maninagar', 'road maintanence', 'Complaint 1027 about road maintanence in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1028, 'user28', 'riyer_oth', 'Navrangpura', 'other', 'Complaint 1028 about other in Navrangpura', 'Pending', '2025-08-08 11:34:22'),
-(1029, 'user29', 'rverma_dra', 'Maninagar', 'drainage', 'Complaint 1029 about drainage in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1030, 'user30', 'pmehta_oth', 'Ellisbridge', 'other', 'Complaint 1030 about other in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1031, 'user31', 'ayadav_dra', 'Ellisbridge', 'drainage', 'Complaint 1031 about drainage in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1032, 'user32', 'psharma_oth', 'Maninagar', 'other', 'Complaint 1032 about other in Maninagar', 'Pending', '2025-08-08 11:34:22'),
-(1033, 'user33', 'sghosh_dra', 'Navrangpura', 'drainage', 'Complaint 1033 about drainage in Navrangpura', 'Pending', '2025-08-08 11:34:22'),
-(1034, 'user34', 'amehta_roa', 'Ellisbridge', 'road maintanence', 'Complaint 1034 about road maintanence in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1035, 'user35', 'spatel_wat', 'Navrangpura', 'water', 'Complaint 1035 about water in Navrangpura', 'Pending', '2025-08-08 11:34:22'),
-(1036, 'user36', 'vthakur_ele', 'Paldi', 'electricity', 'Complaint 1036 about electricity in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1037, 'user37', 'ayadav_ele', 'Ellisbridge', 'electricity', 'Complaint 1037 about electricity in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1038, 'user38', 'pmehta_oth', 'Ellisbridge', 'other', 'Complaint 1038 about other in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1039, 'user39', 'cdesai_roa', 'Bapunagar', 'road maintanence', 'Complaint 1039 about road maintanence in Bapunagar', 'Pending', '2025-08-08 11:34:22'),
-(1040, 'user40', 'prao_dra', 'Bapunagar', 'drainage', 'Complaint 1040 about drainage in Bapunagar', 'Pending', '2025-08-08 11:34:22'),
-(1041, 'user41', 'pmehta_oth', 'Ellisbridge', 'other', 'Complaint 1041 about other in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1042, 'user42', 'amehta_roa', 'Paldi', 'road maintanence', 'Complaint 1042 about road maintanence in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1043, 'user43', 'drao_oth', 'Paldi', 'other', 'Complaint 1043 about other in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1044, 'user44', 'vthakur_ele', 'Paldi', 'electricity', 'Complaint 1044 about electricity in Paldi', 'Pending', '2025-08-08 11:34:22'),
-(1045, 'user45', 'ayadav_ele', 'Ellisbridge', 'electricity', 'Complaint 1045 about electricity in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1046, 'user46', 'ayadav_dra', 'Ellisbridge', 'drainage', 'Complaint 1046 about drainage in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1047, 'user47', 'ayadav_dra', 'Ellisbridge', 'drainage', 'Complaint 1047 about drainage in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1048, 'user48', 'amehta_roa', 'Ellisbridge', 'road maintanence', 'Complaint 1048 about road maintanence in Ellisbridge', 'Pending', '2025-08-08 11:34:22'),
-(1049, 'user49', 'riyer_oth', 'Navrangpura', 'other', 'Complaint 1049 about other in Navrangpura', 'Pending', '2025-08-08 11:34:22'),
-(1050, 'user50', 'spatel_wat', 'Navrangpura', 'water', 'Complaint 1050 about water in Navrangpura', 'Pending', '2025-08-08 11:34:22'),
-(1126, 'Gaurav2', 'rkulkarni_dra', 'Paldi', 'drainage', 'not working pipe', 'Evidence Provided', '2025-08-15 19:33:42'),
-(2018, 'Gaurav2', 'drao_oth', 'Paldi', 'other', 'water quality', 'Evidence Provided', '2025-08-15 19:34:32'),
-(3784, 'gaurav3', 'vthakur_ele', 'Paldi', 'electricity', 'no light', 'Evidence Provided', '2025-08-16 10:33:58');
+INSERT INTO `complaints` (`complain_id`, `user_username`, `officer_username`, `area`, `category`, `description`, `status`, `created_at`, `due_by`, `resolved_at`, `sla_met`) VALUES
+(1001, 'aarav_patel', 'rajesh_desai', 'Ellisbridge', 'electricity', 'Frequent street light outage along Ashram Road near V S Hospital causing safety issues at night', 'Evidence Provided', '2025-08-10 09:15:00', '2025-08-17 09:15:00', NULL, 1),
+(1002, 'priya_sharma', 'amit_mehta', 'Maninagar', 'road maintanence', 'Deep potholes near Jawahar Chowk intersection causing severe traffic slowdown and waterlogging', 'Evidence Provided', '2025-08-10 11:30:00', '2025-08-17 11:30:00', NULL, 1),
+(1003, 'rohit_mehta', 'prakash_rao', 'Paldi', 'drainage', 'Stormwater drain blocked near Mahalaxmi Cross Road leading to sewage overflow on footpath', 'Evidence Provided', '2025-08-11 08:45:00', '2025-08-18 08:45:00', NULL, 1),
+(1004, 'anita_desai', 'siddharth_patel', 'Navrangpura', 'water', 'Low morning water pressure and muddy supply reported in Swastik Society pipeline', 'Evidence Provided', '2025-08-11 14:20:00', '2025-08-18 14:20:00', NULL, 1),
+(1005, 'karan_joshi', 'deepak_sharma', 'Bapunagar', 'other', 'Overflowing municipal garbage bin near Shaktidhara Society entrance not cleared for four days', 'Evidence Provided', '2025-08-12 10:05:00', '2025-08-19 10:05:00', NULL, 1),
+(1006, 'neha_shah', 'rohan_verma', 'Ellisbridge', 'drainage', 'Broken manhole cover outside Pritam Nagar Society posing a hazard to pedestrians', 'In Progress', '2025-08-12 16:40:00', '2025-08-19 16:40:00', NULL, 1),
+(1007, 'vivek_trivedi', 'meera_joshi', 'Maninagar', 'water', 'Main drinking water pipeline leaking continuously near Rambaug Tenaments gate', 'In Progress', '2025-08-13 09:50:00', '2025-08-20 09:50:00', NULL, 1),
+(1008, 'diya_pandya', 'vikram_thakur', 'Paldi', 'electricity', 'Sparking overhead transformer wire in Narayan Nagar Society creating fire risk', 'Pending', '2025-08-14 13:15:00', '2025-08-21 13:15:00', NULL, 1),
+(1009, 'arjun_nair', 'bhavesh_singh', 'Navrangpura', 'road maintanence', 'Uneven road resurfacing after cable laying near Vijay Cross Road bus stop', 'Resolved', '2025-08-08 10:00:00', '2025-08-15 10:00:00', '2025-08-12 17:30:00', 1),
+(1010, 'shruti_parikh', 'rekha_iyer', 'Bapunagar', 'other', 'Damaged public park benches and broken perimeter fencing at Bapunagar municipal garden', 'Pending', '2025-08-15 11:25:00', '2025-08-22 11:25:00', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -244,11 +195,15 @@ CREATE TABLE `evidence` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `evidence`
+-- Dumping data for table `evidence` (5 rows)
 --
 
 INSERT INTO `evidence` (`evidence_id`, `complain_id`, `user_username`, `evidence_type`, `evidence_url`, `description`, `uploaded_at`) VALUES
-(1, 3784, 'gaurav3', 'url', 'https://abc.com/', 'url', '2025-08-16 10:44:57');
+(1, 1001, 'aarav_patel', 'url', 'https://smartcity-ahmedabad.example.com/evidence/1001_ashram_road_lights.jpg', 'Nighttime photo showing 5 consecutive non-functional street lights near V S Hospital', '2025-08-10 20:10:00'),
+(2, 1002, 'priya_sharma', 'url', 'https://smartcity-ahmedabad.example.com/evidence/1002_jawahar_chowk_potholes.jpg', 'Close-up photo of water-filled potholes obstructing two lanes at Jawahar Chowk', '2025-08-10 14:05:00'),
+(3, 1003, 'rohit_mehta', 'url', 'https://smartcity-ahmedabad.example.com/evidence/1003_paldi_drain_overflow.jpg', 'Photo of clogged stormwater grate and stagnant drainage water at Mahalaxmi Cross Road', '2025-08-11 10:30:00'),
+(4, 1004, 'anita_desai', 'url', 'https://smartcity-ahmedabad.example.com/evidence/1004_swastik_muddy_water.jpg', 'Sample photo showing turbid water collected from residential tap during morning supply', '2025-08-11 15:00:00'),
+(5, 1005, 'karan_joshi', 'url', 'https://smartcity-ahmedabad.example.com/evidence/1005_bapunagar_garbage_bin.jpg', 'Photo of overflowing waste container spilling onto the road near Shaktidhara Society', '2025-08-12 11:45:00');
 
 -- --------------------------------------------------------
 
@@ -304,11 +259,25 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `evidence`
 --
 ALTER TABLE `evidence`
-  MODIFY `evidence_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `evidence_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- STORED PROCEDURES
 --
+
+DROP PROCEDURE IF EXISTS InsertComplaintOriginal;
+DROP PROCEDURE IF EXISTS InsertComplaint;
+DROP PROCEDURE IF EXISTS UpdateComplaintStatus;
+DROP PROCEDURE IF EXISTS GetComplaintAnalytics;
+DROP PROCEDURE IF EXISTS GetOfficerPerformance;
+DROP PROCEDURE IF EXISTS AddEvidence;
+DROP PROCEDURE IF EXISTS InsertUser;
+DROP PROCEDURE IF EXISTS InsertOfficer;
+DROP PROCEDURE IF EXISTS DeleteUser;
+DROP PROCEDURE IF EXISTS DeleteOfficer;
+DROP PROCEDURE IF EXISTS CreateEvidenceTable;
+DROP PROCEDURE IF EXISTS ResetEvidenceTable;
+DROP PROCEDURE IF EXISTS InsertSampleData;
 
 DELIMITER //
 
@@ -322,21 +291,21 @@ CREATE PROCEDURE InsertComplaintOriginal(
 BEGIN
     DECLARE next_id INT;
     DECLARE assigned_officer VARCHAR(50);
-    
+
     -- Get next complaint ID
     SELECT COALESCE(MAX(complain_id), 0) + 1 INTO next_id FROM complaints;
-    
+
     -- Find available officer for the category
-    SELECT username INTO assigned_officer 
-    FROM officer 
-    WHERE category = p_category 
-    ORDER BY RAND() 
+    SELECT username INTO assigned_officer
+    FROM officer
+    WHERE category = p_category
+    ORDER BY RAND()
     LIMIT 1;
-    
+
     -- Insert the complaint
     INSERT INTO complaints (complain_id, user_username, officer_username, area, category, description, status, created_at)
     VALUES (next_id, p_user_username, assigned_officer, p_area, p_category, p_description, 'Pending', NOW());
-    
+
     SELECT next_id as complaint_id, assigned_officer as assigned_officer;
 END //
 
@@ -355,10 +324,10 @@ BEGIN
     VALUES (p_complain_id, p_user_username, NULL, p_area, p_category, p_description, p_status, NOW());
 
     -- Update user record with complaint details, clear assigned_officer
-    UPDATE user 
-    SET category = p_category, 
-        complain = p_description, 
-        status = p_status, 
+    UPDATE user
+    SET category = p_category,
+        complain = p_description,
+        status = p_status,
         assigned_officer = NULL
     WHERE username = p_user_username;
 
@@ -372,18 +341,18 @@ CREATE PROCEDURE UpdateComplaintStatus(
     IN p_officer_username VARCHAR(50)
 )
 BEGIN
-    UPDATE complaints 
-    SET status = p_new_status 
-    WHERE complain_id = p_complaint_id 
+    UPDATE complaints
+    SET status = p_new_status
+    WHERE complain_id = p_complaint_id
     AND officer_username = p_officer_username;
-    
+
     SELECT ROW_COUNT() as affected_rows;
 END //
 
 -- 4. Procedure to get complaint analytics
 CREATE PROCEDURE GetComplaintAnalytics()
 BEGIN
-    SELECT 
+    SELECT
         COUNT(*) as total_complaints,
         COUNT(CASE WHEN status = 'Pending' THEN 1 END) as pending_complaints,
         COUNT(CASE WHEN status = 'In Progress' THEN 1 END) as in_progress_complaints,
@@ -403,13 +372,13 @@ END //
 -- 5. Procedure to get officer performance metrics
 CREATE PROCEDURE GetOfficerPerformance(IN p_officer_username VARCHAR(50))
 BEGIN
-    SELECT 
+    SELECT
         o.username as officer_username,
         o.category,
         COUNT(c.complain_id) as active_complaints,
         COUNT(CASE WHEN c.status = 'Resolved' THEN 1 END) as resolved_complaints,
         RANK() OVER (ORDER BY COUNT(CASE WHEN c.status != 'Resolved' THEN 1 END)) as workload_rank,
-        CASE 
+        CASE
             WHEN COUNT(CASE WHEN c.status != 'Resolved' THEN 1 END) > 10 THEN 'High Load'
             WHEN COUNT(CASE WHEN c.status != 'Resolved' THEN 1 END) > 5 THEN 'Medium Load'
             ELSE 'Low Load'
@@ -430,20 +399,20 @@ CREATE PROCEDURE AddEvidence(
 )
 BEGIN
     DECLARE next_evidence_id INT;
-    
+
     -- Get next evidence ID
     SELECT COALESCE(MAX(evidence_id), 0) + 1 INTO next_evidence_id FROM evidence;
-    
+
     -- Insert evidence
     INSERT INTO evidence (evidence_id, complain_id, user_username, evidence_type, evidence_url, description, uploaded_at)
     VALUES (next_evidence_id, p_complain_id, p_user_username, p_evidence_type, p_evidence_url, p_description, NOW());
-    
+
     -- Update complaint status to indicate evidence provided
     UPDATE complaints SET status = 'Evidence Provided' WHERE complain_id = p_complain_id;
-    
+
     -- Also update user table status
     UPDATE user SET status = 'Evidence Provided' WHERE complain_id = p_complain_id;
-    
+
     SELECT next_evidence_id as evidence_id, 'Evidence added successfully' as message;
 END //
 
@@ -457,14 +426,14 @@ CREATE PROCEDURE InsertUser(
 )
 BEGIN
     DECLARE next_complain_id INT;
-    
+
     -- Generate next complain_id
     SELECT COALESCE(MAX(complain_id), 1050) + 1 INTO next_complain_id FROM user;
-    
+
     -- Insert new user with provided address
     INSERT INTO user (username, password, email, address, area, complain_id)
     VALUES (p_username, p_password, p_email, p_address, p_area, next_complain_id);
-    
+
     SELECT ROW_COUNT() as affected_rows;
 END //
 
@@ -478,7 +447,7 @@ CREATE PROCEDURE InsertOfficer(
 BEGIN
     INSERT INTO officer (username, password, category)
     VALUES (p_username, p_password, p_category);
-    
+
     SELECT ROW_COUNT() as affected_rows;
 END //
 
@@ -487,10 +456,10 @@ CREATE PROCEDURE DeleteUser(IN p_username VARCHAR(50))
 BEGIN
     -- First delete related complaints
     DELETE FROM complaints WHERE user_username = p_username;
-    
+
     -- Then delete the user
     DELETE FROM user WHERE username = p_username;
-    
+
     SELECT ROW_COUNT() as affected_rows;
 END //
 
@@ -500,10 +469,10 @@ BEGIN
     -- Update complaints to unassign this officer (set NULL)
     UPDATE complaints SET officer_username = NULL
     WHERE officer_username = p_username;
-    
+
     -- Delete the officer
     DELETE FROM officer WHERE username = p_username;
-    
+
     SELECT ROW_COUNT() as affected_rows;
 END //
 
@@ -537,38 +506,23 @@ CREATE PROCEDURE InsertSampleData()
 BEGIN
     -- Insert sample officers if not exists
     INSERT IGNORE INTO officer (username, password, category) VALUES
-    ('ayadav_ele', 'pass', 'electricity'),
-    ('rdesai_roa', 'pass', 'road maintanence'),
-    ('ayadav_dra', 'pass', 'drainage'),
-    ('drao_oth', 'pass', 'other'),
-    ('vthakur_ele', 'pass', 'electricity'),
-    ('rkulkarni_dra', 'pass', 'drainage'),
-    ('amehta_roa', 'pass', 'road maintanence'),
-    ('spatel_wat', 'pass', 'water'),
-    ('nkulkarni_ele', 'pass', 'electricity'),
-    ('prao_dra', 'pass', 'drainage'),
-    ('bsingh_roa', 'pass', 'road maintanence'),
-    ('psharma_oth', 'pass', 'other'),
-    ('riyer_oth', 'pass', 'other'),
-    ('rverma_dra', 'pass', 'drainage'),
-    ('sghosh_dra', 'pass', 'drainage'),
-    ('cdesai_roa', 'pass', 'road maintanence'),
-    ('pmehta_oth', 'pass', 'other'),
-    ('ggupta_wat', 'pass', 'water'),
-    ('dghosh_wat', 'pass', 'water'),
-    ('syadav_ele', 'pass', 'electricity');
-    
+    ('rajesh_desai', 'Rajesh@123', 'electricity'),
+    ('amit_mehta', 'Amit@123', 'road maintanence'),
+    ('prakash_rao', 'Prakash@123', 'drainage'),
+    ('deepak_sharma', 'Deepak@123', 'other'),
+    ('siddharth_patel', 'Siddharth@123', 'water');
+
     -- Insert sample users if not exists
     INSERT IGNORE INTO user (username, password, email, address, area, category, complain, complain_id, status, assigned_officer) VALUES
-    ('user1', 'pass1001', 'user1@example.com', '6 Arjun Nivas, Ellisbridge, Ahmedabad', 'Ellisbridge', 'electricity', 'Power outage in area', 1001, 'Pending', 'ayadav_ele'),
-    ('user2', 'pass1002', 'user2@example.com', 'Maninagar, Ahmedabad', 'Maninagar', 'road maintanence', 'Potholes on main road', 1002, 'Pending', 'rdesai_roa'),
-    ('user3', 'pass1003', 'user3@example.com', 'Ellisbridge, Ahmedabad', 'Ellisbridge', 'drainage', 'Drainage blockage', 1003, 'Pending', 'ayadav_dra');
+    ('aarav_patel', 'Aarav@2025', 'aarav.patel@gmail.com', '12 Arjun Nivas, Near V S Hospital, Ellisbridge, Ahmedabad, 380006', 'Ellisbridge', 'electricity', 'Frequent street light outage along Ashram Road near V S Hospital causing safety issues at night', 1001, 'Evidence Provided', 'rajesh_desai'),
+    ('priya_sharma', 'Priya@2025', 'priya.sharma@gmail.com', '18 Jawahar Chowk Society, Maninagar, Ahmedabad, 380008', 'Maninagar', 'road maintanence', 'Deep potholes near Jawahar Chowk intersection causing severe traffic slowdown and waterlogging', 1002, 'Evidence Provided', 'amit_mehta'),
+    ('rohit_mehta', 'Rohit@2025', 'rohit.mehta@outlook.com', '15 Mahalaxmi Cross Road, Near Paldi Post Office, Ahmedabad, 380007', 'Paldi', 'drainage', 'Stormwater drain blocked near Mahalaxmi Cross Road leading to sewage overflow on footpath', 1003, 'Evidence Provided', 'prakash_rao');
 END //
 
 DELIMITER ;
 
 --
--- TRIGGERS (Fixed syntax)
+-- TRIGGERS
 --
 
 DROP TRIGGER IF EXISTS trg_evidence_added;
@@ -577,8 +531,8 @@ CREATE TRIGGER trg_evidence_added
 AFTER INSERT ON evidence
 FOR EACH ROW
 BEGIN
-    UPDATE complaints 
-    SET status = 'Evidence Provided' 
+    UPDATE complaints
+    SET status = 'Evidence Provided'
     WHERE complain_id = NEW.complain_id;
 END$
 DELIMITER ;
@@ -590,8 +544,8 @@ AFTER UPDATE ON complaints
 FOR EACH ROW
 BEGIN
     IF NEW.officer_username != OLD.officer_username THEN
-        UPDATE user 
-        SET assigned_officer = NEW.officer_username 
+        UPDATE user
+        SET assigned_officer = NEW.officer_username
         WHERE complain_id = NEW.complain_id;
     END IF;
 END$
@@ -616,20 +570,17 @@ ALTER TABLE `evidence`
   ADD CONSTRAINT `evidence_ibfk_2` FOREIGN KEY (`user_username`) REFERENCES `user` (`username`);
 
 -- Update any existing data to ensure consistency
--- Update NULL SLA fields with default values
-UPDATE complaints 
-SET due_by = DATE_ADD(created_at, INTERVAL 7 DAY) 
+UPDATE complaints
+SET due_by = DATE_ADD(created_at, INTERVAL 7 DAY)
 WHERE due_by IS NULL;
 
-UPDATE complaints 
-SET sla_met = 1 
+UPDATE complaints
+SET sla_met = 1
 WHERE sla_met IS NULL;
 
-UPDATE complaints 
-SET status = 'Pending' 
+UPDATE complaints
+SET status = 'Pending'
 WHERE status IS NULL;
-
--- Keep officer_username as NULL when unassigned. Do not coerce to 'Unassigned'.
 
 COMMIT;
 

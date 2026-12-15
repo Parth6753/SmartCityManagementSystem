@@ -662,8 +662,6 @@ Smart_City_Management_System/
 │       └── WorkloadHashTable.java
 │
 ├── smart_city_sql.sql
-├── add_evidence_procedure.sql
-├── check_procedure.sql
 │
 ├── advanced_complaints_report.csv
 ├── resolved_complaints.csv

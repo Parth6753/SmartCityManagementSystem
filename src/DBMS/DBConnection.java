@@ -5,9 +5,9 @@ import java.sql.*;
 
 public class DBConnection {
     // FIXED: Changed from user3 to smart_city to match SQL schema
-    public static final String DB_URL = "jdbc:mysql://localhost:3306/smart_city";
+    public static final String DB_URL = "jdbc:mysql://localhost:3306/smart_city_management";
     public static final String DB_USER = "root";
-    public static final String DB_PASSWORD = "";
+    public static final String DB_PASSWORD = "YOUR_PASSWORD";
     public static final String driverName = "com.mysql.cj.jdbc.Driver";
     
     public static Connection getConnection() throws Exception {
