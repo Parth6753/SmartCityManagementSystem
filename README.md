@@ -712,14 +712,14 @@ Smart_City_Management_System/
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Gaurav10806/Smart_City_Management_System.git
+git clone https://github.com/Parth6753/Smart_City_Management_System.git
 cd Smart_City_Management_System
 ```
 
 ## 2. Create the Database
 
 ```sql
-CREATE DATABASE smart_city;
+CREATE DATABASE smart_city_management;
 ```
 
 ## 3. Import the SQL File
