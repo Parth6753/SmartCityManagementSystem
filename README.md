@@ -922,11 +922,11 @@ Possible future extensions include:
 
 # Author
 
-**Gaurav Soni**
+**Parth Vaghela**
 
 Computer Science Engineering Student
 
-GitHub: https://github.com/Gaurav10806/Smart_City_Management_System
+GitHub: https://github.com/Parth6753/Smart_City_Management_System
 
 ---
 
